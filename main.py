@@ -18,6 +18,18 @@ def main() -> None:
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(ENTRY)
+    validate(out_path)
+
+
+def validate(path: str) -> None:
+    """Read the entry back and enforce the competition gate locally."""
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    assert 1 <= len(text) <= 280, f"entry must be 1-280 chars, got {len(text)}"
+    assert text.strip(), "entry must not be only whitespace"
+    assert "\n" not in text.strip(), "entry must be a single line"
+    assert text.strip().endswith("."), "entry must be one complete sentence"
+    print(f"OK: {len(text)} chars, single sentence")
 
 
 if __name__ == "__main__":
